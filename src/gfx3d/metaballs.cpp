@@ -1,3 +1,8 @@
+// Added by extras/generate.py: Arduino cores compile with -Os by default
+#if defined(__OPTIMIZE_SIZE__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC optimize("O2")
+#endif
+
 // Metaballs for Graphics3D: Graphics3D::putMetaballs().
 //
 // The field of the balls is sampled on a lattice of cubic cells, two slices of

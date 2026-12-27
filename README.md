@@ -39,12 +39,34 @@ void setup() {
 void loop() {}
 ```
 
-## Example
+## Examples
 
-`examples/HelloWorld` shows a cube, a cone, a sphere and a torus turning above a checkered floor,
-on any display with a driver built on `Adafruit_SPITFT`. Install the library "Adafruit ILI9341" (or
-the one for your display) and set the display and its pins in `display.h` of the sketch. The
-"Cheap Yellow Display" (ESP32-2432S028R) has its settings there already.
+Both show a cube, a cone, a sphere and a torus turning above a checkered floor, with the frame rate in
+the corner:
+
+- `examples/Hello3D` draws on one core, in the simplest way.
+- `examples/Hello3D_Parallel` draws the same scene on both cores. While one core sends a strip of
+  the picture to the display, the other one draws the next, or prepares the next frame.
+
+They work on any display with a driver built on `Adafruit_SPITFT`. Install the library
+"Adafruit ILI9341" (or the one for your display) and set the display and its pins in `display.h` of
+the sketch. The "Cheap Yellow Display" (ESP32-2432S028R) has its settings there already.
+
+To draw on both cores in a sketch of your own, copy `parallel.hpp` and `parallel.cpp` of
+`Hello3D_Parallel` into its folder. All that depends on the board is in `parallel.cpp`; change it as
+you like. They work for 2D drawing as well: see the comment in `parallel.hpp`.
+
+Frame rates measured on a few boards, as an example:
+
+| Board | Display | Hello3D | Hello3D_Parallel |
+|---|---|---:|---:|
+| "Cheap Yellow Display" (ESP32) | 320x240, SPI 40 MHz | 16.0 fps | 25.1 fps |
+| M5Stack CoreS3 (ESP32-S3) | 320x240, SPI, M5GFX | 18.8 fps | 26.5 fps |
+| M5Stack CoreP4X (ESP32-P4) | 480x480, M5GFX | 22.6 fps | 31.5 fps |
+| Waveshare RP2350-Touch-LCD-2 | 320x240, SPI, Adafruit ST7789 | 14.4 fps | 21.4 fps |
+
+With an SPI display, sending the picture sets the limit: 320x240 pixels take 31 ms at 40 MHz, but
+51 ms at 24 MHz, the default of `display.h`.
 
 Larger demos, each made for one board, are in
 [sgfx-examples](https://github.com/shapoco/sgfx-examples).
@@ -75,6 +97,13 @@ arduino-cli compile -b rp2040:rp2040:rpipico2 \
 
 All options are listed in
 [Configuration](https://github.com/shapoco/shapo-gfx/blob/main/spec/01_configuration.md).
+
+## Optimization
+
+Arduino cores compile with `-Os` by default, libraries included. The sources of this library ask for
+`-O2` instead (`#pragma GCC optimize` at their top), which makes a sketch about 45 KB larger.
+Another level chosen in the **Tools > Optimize** menu of arduino-pico is left as it is. The code of
+your sketch is not affected.
 
 ## Development
 

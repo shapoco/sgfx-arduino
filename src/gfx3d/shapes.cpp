@@ -1,3 +1,8 @@
+// Added by extras/generate.py: Arduino cores compile with -Os by default
+#if defined(__OPTIMIZE_SIZE__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC optimize("O2")
+#endif
+
 // Basic shapes for Graphics3D.
 //
 // Shapes are generated on the fly: parametric surfaces are emitted as

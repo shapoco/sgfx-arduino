@@ -1,3 +1,8 @@
+// Added by extras/generate.py: Arduino cores compile with -Os by default
+#if defined(__OPTIMIZE_SIZE__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC optimize("O2")
+#endif
+
 // Graphics3D: depth of field from the depth output of render()
 // (depthOfField(), a post-process of the application's).
 //

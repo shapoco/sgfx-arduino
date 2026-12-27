@@ -1,3 +1,8 @@
+// Added by extras/generate.py: Arduino cores compile with -Os by default
+#if defined(__OPTIMIZE_SIZE__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC optimize("O2")
+#endif
+
 // 2D skeletal animation (rig.hpp): posing an armature from keyframes and
 // drawing its images with Graphics2D. bin/shapogfx_dbones.py evaluates poses
 // with the same arithmetic (the reference of test/rig_test.cpp): keep the two

@@ -1,3 +1,8 @@
+// Added by extras/generate.py: Arduino cores compile with -Os by default
+#if defined(__OPTIMIZE_SIZE__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC optimize("O2")
+#endif
+
 // inflate(): a small decoder of raw DEFLATE streams (RFC 1951), after the
 // canonical-code decoding of Mark Adler's puff.c: codes are decoded bit by
 // bit from the counts of codes per length, which needs no lookup tables

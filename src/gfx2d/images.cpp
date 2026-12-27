@@ -1,3 +1,8 @@
+// Added by extras/generate.py: Arduino cores compile with -Os by default
+#if defined(__OPTIMIZE_SIZE__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC optimize("O2")
+#endif
+
 // Graphics2D: images (plain, scaled and transformed, with the blend and the
 // color key of the state), their silhouettes and 1-bit masks (bitmaps and
 // glyphs).

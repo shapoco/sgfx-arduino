@@ -18,6 +18,8 @@ What differs from ShapoGFX itself:
     value from the compiler command line (build_opt.h of the ESP32 cores) wins.
   - The RP2040, which has no FPU, gets the fixed-point build of the 3D renderer
     by default (SHAPOGFX3D_FIXED_POINT).
+  - The sources are compiled with -O2 where the core asks for -Os, as Arduino
+    cores do by default.
 """
 
 import argparse
@@ -80,6 +82,15 @@ FIXED_POINT_BY_CORE = """\
 #endif
 """
 FIXED_POINT_FILES = ("src/shapoco/gfx3d/scalar.hpp", "src/gfx3d/gfx3d.cpp")
+
+# In front of every .cpp. Only in place of -Os: another level is a choice of the user
+OPTIMIZE = """\
+// Added by extras/generate.py: Arduino cores compile with -Os by default
+#if defined(__OPTIMIZE_SIZE__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC optimize("O2")
+#endif
+
+"""
 
 SOURCE_SUFFIXES = {".c", ".cpp", ".h", ".hpp"}
 
@@ -194,6 +205,9 @@ def build(files):
         out[target] = data
     enable_features(out)
     choose_fixed_point(out)
+    for path in out:
+        if path.endswith(".cpp"):
+            out[path] = OPTIMIZE.encode() + out[path]
     out["src/ShapoGFX.h"] = UMBRELLA.encode()
     out["LICENSE"] = files["LICENSE"]
     out["library.properties"] = PROPERTIES.format(

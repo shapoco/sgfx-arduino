@@ -1,3 +1,8 @@
+// Added by extras/generate.py: Arduino cores compile with -Os by default
+#if defined(__OPTIMIZE_SIZE__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC optimize("O2")
+#endif
+
 // LVGL fonts (lvfont.h): glyph lookup through the character maps and the
 // fallback chain, kerning, and the glyphs as 8-bit coverage, read from the
 // bit stream a row at a time or expanded into the scratch memory of the

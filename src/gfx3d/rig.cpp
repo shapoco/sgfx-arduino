@@ -1,3 +1,8 @@
+// Added by extras/generate.py: Arduino cores compile with -Os by default
+#if defined(__OPTIMIZE_SIZE__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC optimize("O2")
+#endif
+
 // Keyframe animation of 3D scenes and their skins (shapoco::gfx3d::rig)
 
 #include "shapoco/gfx3d/rig.hpp"

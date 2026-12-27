@@ -1,3 +1,8 @@
+// Added by extras/generate.py: Arduino cores compile with -Os by default
+#if defined(__OPTIMIZE_SIZE__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC optimize("O2")
+#endif
+
 // DejaVuSans16Compressed: DejaVu Sans (Bitstream Vera license, see LICENSE), 16 px, 4 bits per pixel,
 // ASCII and Latin-1 supplement, class kerning, compressed (RLE with the XOR
 // prefilter; needs SHAPOGFX2D_LVGL_FONT_COMPRESSED and an arena).

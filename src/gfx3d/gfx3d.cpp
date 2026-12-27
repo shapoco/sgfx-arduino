@@ -1,3 +1,8 @@
+// Added by extras/generate.py: Arduino cores compile with -Os by default
+#if defined(__OPTIMIZE_SIZE__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC optimize("O2")
+#endif
+
 #include "shapoco/gfx3d/gfx3d.hpp"
 #include "shapoco/gfx2d/fixed.hpp"
 #include "shapoco/gfx3d/shader.hpp"

@@ -1,20 +1,13 @@
-// Hello World of ShapoGFX: four shapes turning above a checkered floor, with the
-// camera circling around them.
-//
-// 1. Install the library "Adafruit ILI9341" (or the one for your display).
-// 2. Set the display and its pins in display.h.
-#include <ShapoGFX.h>
+// The scene of Hello3D and Hello3D_Parallel (the same file in both): four shapes
+// turning above a checkered floor, with the camera circling around them, and the
+// frame rate in the corner.
+#ifndef SKETCH_SCENE_H
+#define SKETCH_SCENE_H
 
-#include "display.h"
+#include <ShapoGFX.h>
+#include <shapoco/gfx2d/fonts.hpp>
 
 using namespace shapoco;
-
-// The picture is drawn and sent a strip of rows at a time, so no frame buffer is
-// needed: only this strip and the working memory of the 3D renderer
-constexpr int MAX_WIDTH = 480;
-constexpr int STRIP_ROWS = 16;
-static uint16_t strip[MAX_WIDTH * STRIP_ROWS];
-static uint8_t arena[64 * 1024];
 
 static gfx3d::Graphics3D g3d;
 
@@ -81,28 +74,26 @@ static void buildScene(float t) {
   g3d.endScene();
 }
 
-static void drawScene() {
-  const int width = displayWidth(), height = displayHeight();
-  g3d.beginRender();
-  for (int y = 0; y < height; y += STRIP_ROWS) {
-    const int rows = min(STRIP_ROWS, height - y);
-    const gfx2d::Surface surface = {gfx2d::PixelFormat::RGB565_SWAPPED, (int16_t)width, (int16_t)rows,
-                                    (uint32_t)width * 2, strip};
-    g3d.render(0, y, width, rows, surface);
-    displayWrite(y, rows, strip);
-  }
-  g3d.endRender();
+static char fpsText[16] = "-- fps";
+
+// Call once per frame: the average of each second
+static void countFrame() {
+  static uint32_t start = millis();
+  static int frames = 0;
+  frames++;
+  const uint32_t elapsed = millis() - start;
+  if (elapsed < 1000) return;
+  snprintf(fpsText, sizeof(fpsText), "%.1f fps", frames * 1000.0f / elapsed);
+  start += elapsed;
+  frames = 0;
 }
 
-void setup() {
-  displayBegin();
-  const int width = displayWidth(), height = displayHeight();
-  g3d.init(width, height, arena, sizeof(arena));
-  g3d.setPerspectiveProjection(radians(50), (float)width / height, 0.5f, 30);
-  g3d.setClearColor({0.05f, 0.08f, 0.2f, 1});
+// The frame rate, on a surface whose first row is the row y of the screen
+static void drawFps(const gfx2d::Surface &surface, int y) {
+  gfx2d::Graphics2D g(surface);
+  g.setFont(&gfx2d::ShapoSansP_s12c09a01w02);
+  g.setTextColor(gfx2d::Colors::WHITE);
+  g.drawString(4, 4 - y, fpsText);
 }
 
-void loop() {
-  buildScene(millis() * 0.001f);
-  drawScene();
-}
+#endif

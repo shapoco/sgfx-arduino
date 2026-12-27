@@ -1,3 +1,8 @@
+// Added by extras/generate.py: Arduino cores compile with -Os by default
+#if defined(__OPTIMIZE_SIZE__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC optimize("O2")
+#endif
+
 // Text outlines and shadows (setTextOutline(), setTextShadow()).
 //
 // The coverage of a glyph F (0 .. 255) is dilated by the outline's shape:

@@ -1,3 +1,8 @@
+// Added by extras/generate.py: Arduino cores compile with -Os by default
+#if defined(__OPTIMIZE_SIZE__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC optimize("O2")
+#endif
+
 // Graphics2D: per-format row operations, the state (arena, stack, transform,
 // blend, color key), pixels, rectangles, lines and text. Ellipses, rounded
 // rectangles and polygons are in shapes.cpp, images and masks in images.cpp.

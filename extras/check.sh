@@ -21,6 +21,10 @@ failed=0
 if [ -n "${SHAPOGFX_PATH:-}" ]; then
   python3 extras/generate.py --check || failed=1
 fi
+# A sketch cannot include files of another one, so the examples hold copies
+for f in display.h scene.h; do
+  cmp "examples/Hello3D/$f" "examples/Hello3D_Parallel/$f" || failed=1
+done
 arduino-lint --library-manager "${LINT_MODE:-submit}" --compliance strict "$PWD" || failed=1
 
 sketches=(extras/smoke_test)

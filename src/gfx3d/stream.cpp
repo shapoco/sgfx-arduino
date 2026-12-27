@@ -1,3 +1,8 @@
+// Added by extras/generate.py: Arduino cores compile with -Os by default
+#if defined(__OPTIMIZE_SIZE__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC optimize("O2")
+#endif
+
 // Graphics3D: a frame streamed through a StripQueue (beginStream()).
 //
 // In a file of its own, out of gfx3d.cpp: a call per strip, not per span, so
