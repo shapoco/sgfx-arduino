@@ -5,6 +5,10 @@ a 2D/3D graphics library for embedded systems, a scanline software renderer that
 neither a frame buffer nor a Z buffer, plus a 2D drawing API with bitmap fonts.
 It draws into buffers you provide; sending them to the display is up to your display driver.
 
+**This library is still experimental.** It is not registered in the Library Manager yet: download this
+repository as a ZIP file (**Code > Download ZIP**) and install it with
+**Sketch > Include Library > Add .ZIP Library...** in the Arduino IDE.
+
 - [Reference manual](https://shapoco.github.io/shapo-gfx/ref/)
 - Boards: ESP32 family ([arduino-esp32](https://github.com/espressif/arduino-esp32)) and
   RP2040 / RP2350 ([arduino-pico](https://github.com/earlephilhower/arduino-pico)).
@@ -37,20 +41,23 @@ void loop() {}
 
 ## Example
 
-`examples/demo3d` shows four 3D scenes on any display with a driver built on
-`Adafruit_SPITFT`. Install the library "Adafruit ILI9341" (or the one for your display) and
-set the display and its pins in `display.h` of the sketch. The "Cheap Yellow Display"
-(ESP32-2432S028R) has its settings there already.
+`examples/HelloWorld` shows a cube, a cone, a sphere and a torus turning above a checkered floor,
+on any display with a driver built on `Adafruit_SPITFT`. Install the library "Adafruit ILI9341" (or
+the one for your display) and set the display and its pins in `display.h` of the sketch. The
+"Cheap Yellow Display" (ESP32-2432S028R) has its settings there already.
 
-The example is made to be simple and to run on many boards: it draws on one core and waits for
-each transfer. The versions in
-[sgfx-examples](https://github.com/shapoco/sgfx-examples), each made for one board, are faster.
+Larger demos, each made for one board, are in
+[sgfx-examples](https://github.com/shapoco/sgfx-examples).
 
 ## Compile-time options
 
 The features that are off by default in ShapoGFX itself are all on in this library:
 `SHAPOGFX3D_SHADER`, `SHAPOGFX3D_FOG`, `SHAPOGFX3D_DEPTH_OUTPUT`, `SHAPOGFX3D_DEPTH_MAP`,
 `SHAPOGFX3D_SKIN`, `SHAPOGFX3D_INTERSECT` and `SHAPOGFX_FORMAT_RGB565`.
+
+On the RP2040, which has no FPU, `SHAPOGFX3D_FIXED_POINT` is on as well: the 3D renderer calculates
+in fixed point. Vertex shaders should use the types `scalar`, `vec2s` and `vec3s`, which are
+fixed point there and float on the other boards.
 
 **ESP32 family:** to change an option, put a file named `build_opt.h` next to the sketch.
 Its values take precedence over the defaults:
@@ -71,13 +78,11 @@ All options are listed in
 
 ## Development
 
-`src/`, `LICENSE` and `library.properties` are generated from ShapoGFX, and
-`examples/demo3d/src/` from sgfx-examples. Do not edit them here; change them there and run the
-generator:
+`src/`, `LICENSE` and `library.properties` are generated from ShapoGFX. Do not edit them here;
+change ShapoGFX and run the generator:
 
 ```sh
 export SHAPOGFX_PATH=<checkout of shapo-gfx>
-export SGFX_EXAMPLES_PATH=<checkout of sgfx-examples>
 extras/generate.py                # from the working tree of the checkout
 extras/generate.py --ref v1.35.0  # from a tag or commit
 extras/generate.py --check        # only check that the files are up to date

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Checks the library: arduino-lint, and the smoke test and the examples compiled
-# for each board. With SHAPOGFX_PATH and SGFX_EXAMPLES_PATH set, also that the
-# generated files are up to date.
+# for each board. With SHAPOGFX_PATH set, also that the generated files are up
+# to date.
 # Usage: extras/check.sh [fqbn ...]
 # Needs arduino-cli, arduino-lint, the cores esp32:esp32 and rp2040:rp2040, and the
 # library "Adafruit ILI9341" (without it the examples are skipped).
@@ -18,7 +18,7 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 failed=0
 
-if [ -n "${SHAPOGFX_PATH:-}" ] && [ -n "${SGFX_EXAMPLES_PATH:-}" ]; then
+if [ -n "${SHAPOGFX_PATH:-}" ]; then
   python3 extras/generate.py --check || failed=1
 fi
 arduino-lint --library-manager "${LINT_MODE:-submit}" --compliance strict "$PWD" || failed=1

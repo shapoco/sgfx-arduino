@@ -1,11 +1,11 @@
-// The display: change this file to match yours.
+// The display of HelloWorld.ino: change this file to match yours.
 //
 // Any driver built on Adafruit_SPITFT works (Adafruit ILI9341, Adafruit ST7735
 // and ST7789 Library, ...): change the include, the object and displayBegin().
 // For another kind of driver, change displayWidth(), displayHeight() and
 // displayWrite() too.
-#ifndef DEMO3D_DISPLAY_H
-#define DEMO3D_DISPLAY_H
+#ifndef HELLO_WORLD_DISPLAY_H
+#define HELLO_WORLD_DISPLAY_H
 
 #include <Adafruit_ILI9341.h>
 #include <SPI.h>

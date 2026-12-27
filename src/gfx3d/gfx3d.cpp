@@ -166,7 +166,11 @@
 // texels. Pictures are not pixel-identical to the float path: expect a few
 // pixels per thousand to differ along edges.
 #ifndef SHAPOGFX3D_FIXED_POINT
+#if defined(__ARM_ARCH_6M__)  // RP2040. Always 0 in ShapoGFX itself
+#define SHAPOGFX3D_FIXED_POINT 1
+#else
 #define SHAPOGFX3D_FIXED_POINT 0
+#endif
 #endif
 
 // 1: two spans that pass through each other on a row are cut where their depths

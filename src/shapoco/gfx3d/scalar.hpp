@@ -27,7 +27,11 @@
 #include "shapoco/gfx3d/math3d.hpp"
 
 #ifndef SHAPOGFX3D_FIXED_POINT
+#if defined(__ARM_ARCH_6M__)  // RP2040. Always 0 in ShapoGFX itself
+#define SHAPOGFX3D_FIXED_POINT 1
+#else
 #define SHAPOGFX3D_FIXED_POINT 0
+#endif
 #endif
 
 namespace shapoco::gfx3d {
