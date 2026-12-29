@@ -56,17 +56,20 @@ To draw on both cores in a sketch of your own, copy `parallel.hpp` and `parallel
 `Hello3D_Parallel` into its folder. All that depends on the board is in `parallel.cpp`; change it as
 you like. They work for 2D drawing as well: see the comment in `parallel.hpp`.
 
-Frame rates measured on a few boards, as an example:
+Frame rates measured on a few boards with ShapoGFX 1.36.2, as an example:
 
 | Board | Display | Hello3D | Hello3D_Parallel |
 |---|---|---:|---:|
-| "Cheap Yellow Display" (ESP32) | 320x240, SPI 40 MHz | 16.0 fps | 25.1 fps |
-| M5Stack CoreS3 (ESP32-S3) | 320x240, SPI, M5GFX | 18.8 fps | 26.5 fps |
-| M5Stack CoreP4X (ESP32-P4) | 480x480, M5GFX | 22.6 fps | 31.5 fps |
-| Waveshare RP2350-Touch-LCD-2 | 320x240, SPI, Adafruit ST7789 | 14.4 fps | 21.4 fps |
+| "Cheap Yellow Display" (ESP32) | 320x240, SPI 40 MHz | 16.7 fps | 28.0 fps |
+| M5Stack CoreS3 (ESP32-S3) | 320x240, SPI, M5GFX | 20.1 fps | 28.1 fps |
+| M5Stack CoreP4X (ESP32-P4) | 480x480, M5GFX | 23.8 fps | 33.5 fps |
+| Waveshare RP2350-Touch-LCD-2 | 320x240, SPI, Adafruit ST7789 | 14.3 fps | 21.5 fps |
 
 With an SPI display, sending the picture sets the limit: 320x240 pixels take 31 ms at 40 MHz, but
 51 ms at 24 MHz, the default of `display.h`.
+
+On the RP2350 the code runs from flash through a cache of 16 KB, and the frame rate depends on where the
+linker happens to put it: `Hello3D` ran at 12 to 15 fps with different versions of the library.
 
 Larger demos, each made for one board, are in
 [sgfx-examples](https://github.com/shapoco/sgfx-examples).
@@ -113,7 +116,7 @@ change ShapoGFX and run the generator:
 ```sh
 export SHAPOGFX_PATH=<checkout of shapo-gfx>
 extras/generate.py                # from the working tree of the checkout
-extras/generate.py --ref v1.35.0  # from a tag or commit
+extras/generate.py --ref v1.36.2  # from a tag or commit
 extras/generate.py --check        # only check that the files are up to date
 extras/check.sh                   # arduino-lint, and a test build for each board
 ```
