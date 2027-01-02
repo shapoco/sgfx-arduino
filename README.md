@@ -9,7 +9,7 @@ It draws into buffers you provide; sending them to the display is up to your dis
 repository as a ZIP file (**Code > Download ZIP**) and install it with
 **Sketch > Include Library > Add .ZIP Library...** in the Arduino IDE.
 
-- [Reference manual](https://shapoco.github.io/shapo-gfx/ref/)
+- [User guide](https://shapoco.github.io/shapo-gfx/ug/en/)
 - Boards: ESP32 family ([arduino-esp32](https://github.com/espressif/arduino-esp32)) and
   RP2040 / RP2350 ([arduino-pico](https://github.com/earlephilhower/arduino-pico)).
   AVR boards are not supported (ShapoGFX needs the C++17 standard library).
